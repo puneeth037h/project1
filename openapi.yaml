@@ -1,0 +1,95 @@
+openapi: 3.0.3
+
+info:
+  title: OpenAPI Specifications for User API
+  version: '1.2'
+  
+externalDocs:
+  description: More info
+  url: http://localhost:5038/
+    
+servers:
+  - url: http://localhost:5038
+        
+
+paths:
+  /users:
+    summary: get list of the users
+    get:
+      tags:
+        - users
+      summary: get list of users
+      responses:
+        '200':
+          description: success
+          content:
+            application/json: 
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items: 
+                      $ref: '#/components/schemas/User'
+                    
+  /signup:   
+    summary: create the account
+    post:
+      tags:
+        - users
+      summary: create the account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          description: account successfully created
+        '400':
+          description: invalid request
+  
+  /login:
+    summary: log in
+    post: 
+      tags: 
+        - users
+      summary: log in 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginCredential'
+      responses:
+        '200':
+          description: Log in successful
+        '404':
+          description: account not found
+        '400':
+          description: username and password is incorrect
+              
+       
+components:
+  schemas:
+    User: 
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        mobile:
+          type: string
+        password:
+          type: string
+          
+    LoginCredential:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        
