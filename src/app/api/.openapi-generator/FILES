@@ -1,14 +1,16 @@
 .gitignore
-.openapi-generator-ignore
 README.md
 api.base.service.ts
 api.module.ts
 api/api.ts
+api/items.service.ts
 api/users.service.ts
 configuration.ts
 encoder.ts
 git_push.sh
 index.ts
+model/getitemGet200Response.ts
+model/item.ts
 model/loginCredential.ts
 model/models.ts
 model/user.ts

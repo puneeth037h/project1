@@ -69,7 +69,115 @@ paths:
           description: account not found
         '400':
           description: username and password is incorrect
-              
+          
+  /additem:
+    summary: additem
+    post:
+      tags:
+        - items
+      summary: add items
+      requestBody: 
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/item'
+      responses:
+        '200':
+          description: ok item added
+        '400':
+          description: failed to add
+        '500':
+          description: values are missing
+          
+  /getitem:
+    summary: get list of items
+    get:
+      tags:
+        - items
+      summary: get list of items
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: 
+                      $ref: '#/components/schemas/item'
+        '400':
+          description: faield to fetch data
+          
+  /getitem/{_id}:
+    summary: get item by id
+    get:
+      tags:
+        - items
+      summary: get item by id
+      parameters:
+        - in: path
+          name: _id
+          required: true
+          schema:
+            type: string
+      responses: 
+        '200':
+          description: ok 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/item'
+        '404':
+          description: item not found
+        '500':
+          description: internsl server error
+      
+      
+  /deleteitem/{_id}:
+    summary: delete item
+    delete:
+      tags: 
+        - items
+      summary: delete item
+      parameters:
+      - in: path
+        name: _id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: item deleted successfully
+        '404':
+          description: item not found
+        '500':
+          description: internsl server error
+      
+  /updateitem:
+    summary: update item
+    put:
+      tags:
+        - items
+      summary: update item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/item'
+      responses:
+        '200':
+          description: item updated successfully
+        '404':
+          description: item not found
+        '500':
+          description: internsl server error
+  
+  
+            
        
 components:
   schemas:
@@ -93,3 +201,27 @@ components:
         password:
           type: string
         
+    item:
+      type: object
+      required:
+        - itemname
+        - price
+        - quantity
+        - category
+      properties:
+        _id:
+          type: string
+        itemname: 
+          type: string
+        price:
+          type: number
+        quantity: 
+          type: number
+        category:
+          type: string  
+          enum: 
+            - electronics
+            - clothing
+            - furniture
+            - books
+      
